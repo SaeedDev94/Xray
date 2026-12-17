@@ -8,10 +8,11 @@ NDK_VERSION=$(awk -F '"' '/ndkVersion/ {print $2}' app/build.gradle.kts)
 GO_VERSION=$(awk -F ' ' '/^go / {print $2}' XrayCore/go.mod)
 
 # Set vars
+export GOROOT="$(realpath go-root)"
 export GOPATH="$(realpath go-path)"
-export GOTOOLCHAIN="go$GO_VERSION"
 
 # Set path
+export PATH="$GOROOT/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
 
 # Setup SDK & NDK
@@ -20,6 +21,14 @@ sdkmanager --install "ndk;$NDK_VERSION" --channel=3
 
 # Accept licenses
 yes | sdkmanager --licenses
+
+# Build go
+git clone https://github.com/golang/go.git $GOROOT
+pushd $GOROOT
+git checkout "go$GO_VERSION"
+cd src
+./make.bash
+popd
 
 ./buildXrayCore.sh $1
 ./buildXrayHelper.sh $1
