@@ -3,7 +3,7 @@
 # Update repo
 apt-get update
 apt-get install -y ca-certificates
-echo "deb https://deb.debian.org/debian forky main" > /etc/apt/sources.list.d/forky.list
+echo "deb https://deb.debian.org/debian trixie-backports main" > /etc/apt/sources.list.d/trixie-backports.list
 apt-get update || apt-get update
 apt-get dist-upgrade -y
 
@@ -33,7 +33,8 @@ export PATH="$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION:$PATH"
 export PATH="$JAVA_HOME/bin:$PATH"
 
 # Install Tools
-apt-get install -y openjdk-$JAVA_VERSION-jdk-headless sdkmanager golang-go gcc libc-dev
+apt-get install -y openjdk-$JAVA_VERSION-jdk-headless sdkmanager gcc libc-dev
+apt-get install -y -t trixie-backports golang-go
 
 # Build dependencies
 ./buildGo.sh $NATIVE_ARCH
