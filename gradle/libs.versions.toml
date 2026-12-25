@@ -1,9 +1,9 @@
 [versions]
 agp = "9.5.3"
 kotlin="2.5.0"
-ksp = "2.3.12"
-androidxActivityKtx = "1.13.0"
-androidxCoreKtx = "1.19.1"
+ksp = "2.3.14"
+androidxActivityKtx = "1.13.1"
+androidxCoreKtx = "1.20.0"
 androidxAppCompat = "1.8.0"
 androidxLifecycleViewmodelKtx = "2.11.1"
 androidxRoom = "2.8.5"
