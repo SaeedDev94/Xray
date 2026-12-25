@@ -26,7 +26,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = calcVersionCode()
-        versionName = "13.4.0"
+        versionName = "13.5.0"
     }
 
     buildFeatures {
