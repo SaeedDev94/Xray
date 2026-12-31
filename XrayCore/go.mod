@@ -8,14 +8,13 @@ replace github.com/xtls/libxray => ./libXray
 
 require (
 	github.com/xtls/libxray v0.0.0-00010101000000-000000000000
-	github.com/xtls/xray-core v1.260327.1-0.20261222153708-cb0b20ee851d
+	github.com/xtls/xray-core v1.260327.1-0.20261231044821-b1ed35bdafa1
 )
 
 require (
 	github.com/apernet/quic-go v0.65.1-0.20261109005002-2895f039137a // indirect
 	github.com/ghodss/yaml v1.0.1-0.20220118164431-d8423dcdf344 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/huin/goupnp v1.3.1 // indirect
 	github.com/jackpal/go-nat-pmp v1.1.1 // indirect
 	github.com/juju/ratelimit v1.0.2 // indirect
@@ -26,10 +25,13 @@ require (
 	github.com/libp2p/go-nat v1.0.1-0.20250821073202-01afc089f138 // indirect
 	github.com/libp2p/go-netroute v0.4.0 // indirect
 	github.com/metacubex/age v0.0.0-20260603010618-28d156b4ea78 // indirect
-	github.com/metacubex/hkdf v0.1.0 // indirect
-	github.com/metacubex/hpke v0.1.0 // indirect
-	github.com/metacubex/mlkem v0.1.0 // indirect
-	github.com/miekg/dns v1.1.74 // indirect
+	github.com/metacubex/chacha20poly1305 v0.1.0 // indirect
+	github.com/metacubex/cpu v0.1.3 // indirect
+	github.com/metacubex/hkdf v0.1.2 // indirect
+	github.com/metacubex/hpke v0.1.2 // indirect
+	github.com/metacubex/mlkem v0.1.2 // indirect
+	github.com/metacubex/sha3 v0.1.1 // indirect
+	github.com/miekg/dns v1.1.75 // indirect
 	github.com/molecule-man/go-brrr v1.3.1 // indirect
 	github.com/pelletier/go-toml v1.9.5 // indirect
 	github.com/pion/dtls/v3 v3.1.16 // indirect
