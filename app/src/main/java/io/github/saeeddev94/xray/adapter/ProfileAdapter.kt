@@ -59,6 +59,7 @@ class ProfileAdapter(
     }
 
     override fun onItemMoved(fromPosition: Int, toPosition: Int): Boolean {
+        if (fromPosition !in profiles.indices || toPosition !in profiles.indices) return false
         profiles.add(toPosition, profiles.removeAt(fromPosition))
         notifyItemMoved(fromPosition, toPosition)
         if (toPosition > fromPosition) {
@@ -71,8 +72,11 @@ class ProfileAdapter(
 
     override fun onItemMoveCompleted(startPosition: Int, endPosition: Int) {
         if (startPosition == endPosition) return
+        if (startPosition !in profiles.indices || endPosition !in profiles.indices) return
         val isMoveUp = startPosition > endPosition
-        val start = if (isMoveUp) profiles[endPosition + 1] else profiles[endPosition - 1]
+        val neighborPosition = if (isMoveUp) endPosition + 1 else endPosition - 1
+        if (neighborPosition !in profiles.indices) return
+        val start = profiles[neighborPosition]
         val end = profiles[endPosition]
         scope.launch {
             if (isMoveUp) profileViewModel.moveUp(start.index, end.index, end.id)
